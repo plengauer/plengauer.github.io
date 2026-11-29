@@ -18,7 +18,7 @@ concurrency:
 jobs:
 
   list-repositories:
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     outputs:
       repositories: ${{ steps.dynamic.outputs.repositories }}
     steps:
@@ -44,7 +44,7 @@ jobs:
 
   list-my-repositories:
     needs: list-repositories
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     outputs:
       repositories: ${{ steps.dynamic.outputs.repositories }}
     steps:
@@ -62,7 +62,7 @@ jobs:
 
   deploy-codescanning:
     needs: list-my-repositories
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     strategy:
       matrix:
         repository: ${{ fromJSON(needs.list-my-repositories.outputs.repositories) }}
@@ -101,7 +101,7 @@ jobs:
 
   deploy-ruleset:
     needs: [ list-my-repositories, deploy-codescanning ]
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     strategy:
       matrix:
         repository: ${{ fromJSON(needs.list-my-repositories.outputs.repositories) }}
@@ -125,7 +125,7 @@ jobs:
       actions: read
   adjust-ruleset:
     needs: [ list-my-repositories, deploy-ruleset ]
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     strategy:
       matrix:
         repository: ${{ fromJSON(needs.list-my-repositories.outputs.repositories) }}
@@ -165,7 +165,7 @@ jobs:
 
   deploy-codeowners:
     needs: [ list-my-repositories, deploy-ruleset, deploy-codescanning ]
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     strategy:
       matrix: 
         repository: ${{ fromJSON(needs.list-my-repositories.outputs.repositories) }}
@@ -205,7 +205,7 @@ jobs:
 
   deploy-action:
     needs: [ list-repositories, deploy-ruleset, deploy-codescanning, deploy-token-gh, deploy-token-otel, deploy-token-claude-code ]
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     strategy:
       matrix:
         repository: ${{ fromJSON(needs.list-repositories.outputs.repositories) }}
@@ -290,7 +290,7 @@ jobs:
       actions: read
 
   maintain-cookie-gh:
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     steps:
       - uses: plengauer/opentelemetry-github/actions/instrument/job@af82b8c3e169f06062ac75ffa55f40e221299d36 # v5.67.0
         env:
@@ -373,7 +373,7 @@ jobs:
 
   deploy-token-otel:
     needs: list-my-repositories
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     strategy:
       matrix:
         repository: ${{ fromJSON(needs.list-my-repositories.outputs.repositories) }}
@@ -448,7 +448,7 @@ jobs:
 
   deploy-token-claude-code:
     needs: list-my-repositories
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     strategy:
       matrix:
         repository: ${{ fromJSON(needs.list-my-repositories.outputs.repositories) }}
