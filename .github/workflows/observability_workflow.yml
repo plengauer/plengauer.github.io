@@ -1,12 +1,10 @@
 
 name: OpenTelemetry
 on:
-  workflow_run:
+  workflow_run: # zizmor: ignore[dangerous-triggers] No untrusted code is run.
     workflows:
       - .github/workflows/copilot-setup-steps.yml
-      - Analyze
       - Autofix Failed Templates
-      - Autorerun
       - Autotriage
       - Claude
       - CodeQL
@@ -16,9 +14,6 @@ on:
       - Nuke Secrets
       - Onboard
       - OpenAI Codex
-      - Recompile Agentic Workflows
-      - Renovate
-      - Update Package Repository
       - pages-build-deployment
     types:
       - completed
@@ -26,10 +21,10 @@ jobs:
   export:
     runs-on: ubuntu-latest
     steps:
-      - uses: plengauer/opentelemetry-github/actions/instrument/workflow@af82b8c3e169f06062ac75ffa55f40e221299d36 # v5.67.0
+      - uses: plengauer/opentelemetry-github/actions/instrument/workflow@bd10fab7b875725ea1cd2dd3c13450fd018df19d # v5.68.0
         env:
           OTEL_EXPORTER_OTLP_ENDPOINT: ${{ secrets.OTEL_EXPORTER_OTLP_ENDPOINT }}
           OTEL_EXPORTER_OTLP_HEADERS: ${{ secrets.OTEL_EXPORTER_OTLP_HEADERS }}
     permissions:
       actions: read
-    container: ghcr.io/plengauer/opentelemetry-github-workflow-instrumentation-runner:v5.67.0
+    container: ghcr.io/plengauer/opentelemetry-github-workflow-instrumentation-runner:v5.68.0
