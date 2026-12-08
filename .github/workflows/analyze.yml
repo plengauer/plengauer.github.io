@@ -21,14 +21,13 @@ jobs:
       actions: read
       security-events: write
     steps:
-      - uses: plengauer/opentelemetry-github/actions/instrument/job@bd10fab7b875725ea1cd2dd3c13450fd018df19d # v5.68.0
+      - uses: plengauer/opentelemetry-github/actions/instrument/job@c4b54d70bde4e9144ef7e08efdbe21eb4a72d5fc # v5.69.0
         env:
           OTEL_EXPORTER_OTLP_ENDPOINT: ${{ secrets.OTEL_EXPORTER_OTLP_ENDPOINT }}
           OTEL_EXPORTER_OTLP_HEADERS: ${{ secrets.OTEL_EXPORTER_OTLP_HEADERS }}
         with:
           secrets_to_redact: |-
             ${{ github.token }}
-            ${{ secrets.ACTIONS_GITHUB_TOKEN || github.token }}
           only_job: true
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -36,7 +35,7 @@ jobs:
       - uses: oxsecurity/megalinter@f2fe8c1cba37091848df3e524066c8c23ef353ed # v10.2.0
         env:
           MEGALINTER_CONFIG: .github/mega-linter.yml
-          GITHUB_TOKEN: ${{ secrets.ACTIONS_GITHUB_TOKEN || github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
           VALIDATE_ALL_CODEBASE: ${{ github.event_name != 'pull_request' }}
           GITHUB_STATUS_REPORTER: true
           GITHUB_COMMENT_REPORTER: true
