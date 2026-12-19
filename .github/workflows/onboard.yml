@@ -357,8 +357,6 @@ jobs:
 
             ${{ secrets.BOT_GITHUB_TOKEN }}
 
-            ${{ secrets.OTEL_EXPORTER_OTLP_ENDPOINT }}
-
             ${{ secrets.OTEL_EXPORTER_OTLP_HEADERS }}'
       - run: |
           curl --fail --no-progress-meter -H 'Authorization: Bearer ${{ secrets.BOT_GITHUB_TOKEN }}' https://api.github.com/repos/"${MATRIX_REPOSITORY}"/actions/secrets/OTEL_EXPORTER_OTLP_ENDPOINT || GH_TOKEN=${{ secrets.BOT_GITHUB_TOKEN }} gh secret set OTEL_EXPORTER_OTLP_ENDPOINT --repo "${MATRIX_REPOSITORY}" <<< "${VARS_DYNATRACE_TENANT}/api/v2/otlp"
