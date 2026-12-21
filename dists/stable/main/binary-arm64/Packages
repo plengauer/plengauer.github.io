@@ -5220,23 +5220,6 @@ Homepage: https://github.com/plengauer/Philbot
 Description: Philbot recommended deployment
 
 Package: opentelemetry-shell
-Version: 5.67.0
-Architecture: all
-Maintainer: Philipp Lengauer <p.lengauer@gmail.com>
-Pre-Depends: coreutils, util-linux, findutils, python3 (>= 3.10), python3-pip, python3-venv, tar, grep
-Depends: sed, awk, dpkg, procps, jq, xxd, libc-bin
-Recommends: strace, bash-builtins
-Enhances: ash, dash, bash, busybox
-Filename: Thoth/pool/main/726924212
-Size: 39865684
-MD5sum: 404404c89f67e91359aa4ec4ac82b362
-SHA1: 838069f732b059b802ddec96375ee4d0338b78c7
-SHA256: e0f894fc3488cd989e6a7881c67a5aad2bde6fbe3063cac2dce40fe932512e37
-Priority: extra
-Homepage: https://github.com/plengauer/opentelemetry-shell
-Description: Generate open telemetry traces, metrics, and logs from shell scripts fully automatically
-
-Package: opentelemetry-shell
 Version: 5.68.0
 Architecture: arm64
 Maintainer: Philipp Lengauer <p.lengauer@gmail.com>
@@ -5266,6 +5249,23 @@ Size: 68303348
 MD5sum: eadf7ec31c74c8797ef39543cd829232
 SHA1: 62b1b724caba474022c2122e6450b6740165a6e0
 SHA256: 012d6bf4b0f9d3041a00fcaa454b73efd5ff5aa9f81f2427eb343bf37fc6611f
+Priority: extra
+Homepage: https://github.com/plengauer/opentelemetry-shell
+Description: Generate open telemetry traces, metrics, and logs from shell scripts fully automatically
+
+Package: opentelemetry-shell
+Version: 5.70.0
+Architecture: arm64
+Maintainer: Philipp Lengauer <p.lengauer@gmail.com>
+Pre-Depends: coreutils, util-linux, findutils, python3 (>= 3.10), python3-pip, python3-venv, tar, grep
+Depends: sed, awk, dpkg, procps, jq, xxd, libc-bin
+Recommends: strace, bash-builtins
+Enhances: ash, dash, bash, busybox
+Filename: Thoth/pool/main/909609533
+Size: 68782952
+MD5sum: 666871bdb6fa40a42fdead168e54d9ed
+SHA1: 148abe77d3f4b51c3ae8631a2d92eee5c6397790
+SHA256: 1c99c1621ed85640965cff42b5dd00ada44868ee40c23800932e753cda7f8ae1
 Priority: extra
 Homepage: https://github.com/plengauer/opentelemetry-shell
 Description: Generate open telemetry traces, metrics, and logs from shell scripts fully automatically
