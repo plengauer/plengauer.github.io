@@ -5220,40 +5220,6 @@ Homepage: https://github.com/plengauer/Philbot
 Description: Philbot recommended deployment
 
 Package: opentelemetry-shell
-Version: 5.67.0
-Architecture: all
-Maintainer: Philipp Lengauer <p.lengauer@gmail.com>
-Pre-Depends: coreutils, util-linux, findutils, python3 (>= 3.10), python3-pip, python3-venv, tar, grep
-Depends: sed, awk, dpkg, procps, jq, xxd, libc-bin
-Recommends: strace, bash-builtins
-Enhances: ash, dash, bash, busybox
-Filename: Thoth/pool/main/726924212
-Size: 39865684
-MD5sum: 404404c89f67e91359aa4ec4ac82b362
-SHA1: 838069f732b059b802ddec96375ee4d0338b78c7
-SHA256: e0f894fc3488cd989e6a7881c67a5aad2bde6fbe3063cac2dce40fe932512e37
-Priority: extra
-Homepage: https://github.com/plengauer/opentelemetry-shell
-Description: Generate open telemetry traces, metrics, and logs from shell scripts fully automatically
-
-Package: opentelemetry-shell
-Version: 5.68.0
-Architecture: riscv64
-Maintainer: Philipp Lengauer <p.lengauer@gmail.com>
-Pre-Depends: coreutils, util-linux, findutils, python3 (>= 3.10), python3-pip, python3-venv, tar, grep
-Depends: sed, awk, dpkg, procps, jq, xxd, libc-bin
-Recommends: strace, bash-builtins
-Enhances: ash, dash, bash, busybox
-Filename: Thoth/pool/main/826600220
-Size: 40101668
-MD5sum: 6de6c9549c4b6e0a45eefa01fc623ebd
-SHA1: 93b6605032c78fbcd6c9117fb5fe326a5e9fd723
-SHA256: 7fe1e1d6e235303dcafee805379a84775d922e67c0d50e17ee961483b47f3334
-Priority: extra
-Homepage: https://github.com/plengauer/opentelemetry-shell
-Description: Generate open telemetry traces, metrics, and logs from shell scripts fully automatically
-
-Package: opentelemetry-shell
 Version: 5.69.0
 Architecture: riscv64
 Maintainer: Philipp Lengauer <p.lengauer@gmail.com>
@@ -5266,6 +5232,23 @@ Size: 40415040
 MD5sum: 379b8f9f1c30494df4d2a0f351b3d05f
 SHA1: cdaeab7ed8d7b30615e900311f01c604fec8885d
 SHA256: ad70870db63a54b0864797ae7b5203f53e4542000add650713aaa35f6a04168f
+Priority: extra
+Homepage: https://github.com/plengauer/opentelemetry-shell
+Description: Generate open telemetry traces, metrics, and logs from shell scripts fully automatically
+
+Package: opentelemetry-shell
+Version: 5.70.0
+Architecture: riscv64
+Maintainer: Philipp Lengauer <p.lengauer@gmail.com>
+Pre-Depends: coreutils, util-linux, findutils, python3 (>= 3.10), python3-pip, python3-venv, tar, grep
+Depends: sed, awk, dpkg, procps, jq, xxd, libc-bin
+Recommends: strace, bash-builtins
+Enhances: ash, dash, bash, busybox
+Filename: Thoth/pool/main/909609531
+Size: 40092142
+MD5sum: c942a1b9a4d4fddb106ff601d3d24c5a
+SHA1: 9cf58192abd1249d4f170607fe31c668062f5039
+SHA256: a4cd040b65bfa9a1c85bd003c8a5679349bb50b00baed32c288494a177c6fdbb
 Priority: extra
 Homepage: https://github.com/plengauer/opentelemetry-shell
 Description: Generate open telemetry traces, metrics, and logs from shell scripts fully automatically
