@@ -14,6 +14,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      actions: read
       id-token: write
     steps:
       - id: broker
