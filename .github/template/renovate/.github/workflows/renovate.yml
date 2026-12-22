@@ -20,6 +20,10 @@ jobs:
       pull-requests: write
       issues: write
       security-events: write
+      statuses: write
+      checks: write
+      vulnerability-alerts: read
+      actions: read
       id-token: write
     steps:
       - id: broker
