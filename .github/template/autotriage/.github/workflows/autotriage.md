@@ -9,17 +9,30 @@ user-rate-limit:
   max-runs-per-window: 2
   window: 60
 permissions:
+  copilot-requests: write
   contents: read
   issues: read
+  actions: read
+  id-token: write
 tools:
   github:
     toolsets: [context, repos, issues, labels]
+jobs:
+  safe_outputs:
+    pre-steps:
+      - id: broker
+        uses: plengauer/github-token-broker@dc6a7c95ca9b0508e71b780bd538a0eadedbf313 # v0.1.1
+        with:
+          url: ${{ vars.TOKEN_BROKER_URL }}
 safe-outputs:
+  id-token: write
   add-labels:
   add-comment:
   close-issue:
   assign-to-agent:
-    github-token: ${{ secrets.ACTIONS_GITHUB_TOKEN }}
+    github-token: ${{ steps.broker.outputs.token }}
+    custom-instructions: >-
+      Before starting, read the full issue title, body, and all comments. Treat the triage analysis comment as part of the task description and follow its relevant files, root-cause hypothesis, suggested approach, and acceptance criteria alongside the issue description.
 ---
 
 # Triage New Issues

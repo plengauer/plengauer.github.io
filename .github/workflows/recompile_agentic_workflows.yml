@@ -17,34 +17,44 @@ jobs:
       contents: write
       pull-requests: write
       actions: read
+      id-token: write
     steps:
-      - uses: plengauer/opentelemetry-github/actions/instrument/job@af82b8c3e169f06062ac75ffa55f40e221299d36 # v5.67.0
+      - uses: plengauer/opentelemetry-github/actions/instrument/job@b3da7d513f663344c9eb3f054b62e764f678a9d5 # v5.70.0
         env:
           OTEL_EXPORTER_OTLP_ENDPOINT: ${{ secrets.OTEL_EXPORTER_OTLP_ENDPOINT }}
           OTEL_EXPORTER_OTLP_HEADERS: ${{ secrets.OTEL_EXPORTER_OTLP_HEADERS }}
         with:
           secrets_to_redact: |-
             ${{ github.token }}
-            ${{ secrets.ACTIONS_GITHUB_TOKEN }}
             ${{ secrets.OTEL_EXPORTER_OTLP_ENDPOINT }}
             ${{ secrets.OTEL_EXPORTER_OTLP_HEADERS }}
+          is_finally_job: true
+      - id: broker
+        uses: plengauer/github-token-broker@dc6a7c95ca9b0508e71b780bd538a0eadedbf313 # v0.1.1
+        with:
+          url: ${{ vars.TOKEN_BROKER_URL }}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - env:
-          GH_TOKEN: ${{ secrets.ACTIONS_GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.broker.outputs.token }}
         run: |
           gh extension install github/gh-aw
           gh aw compile --approve
-      - uses: plengauer/opentelemetry-github/actions/instrument/deploy-local@af82b8c3e169f06062ac75ffa55f40e221299d36 # v5.67.0
+      - uses: plengauer/opentelemetry-github/actions/instrument/deploy-local@b3da7d513f663344c9eb3f054b62e764f678a9d5 # v5.70.0
         with:
-          github_token: ${{ env.GH_TOKEN }}
+          github_token: ${{ steps.broker.outputs.token }}
         env:
           OTEL_EXPORTER_OTLP_ENDPOINT: '${{ secrets.OTEL_EXPORTER_OTLP_ENDPOINT }}'
           OTEL_EXPORTER_OTLP_HEADERS: '${{ secrets.OTEL_EXPORTER_OTLP_HEADERS }}'
       - id: push
         run: |
           if [ -z "$(git status --porcelain)" ]; then exit 0; fi
-          user_name="$(gh api user --jq .login)"
-          user_id="$(gh api user --jq .id)"
+          if gh api user --jq .id; then
+            user_id="$(gh api user --jq .id)"
+            user_name="$(gh api user --jq .login)"
+          else
+            user_name="github-actions[bot]"
+            user_id="$(gh api /users/"$user_name" --jq .id)"
+          fi
           git config user.name "$user_name"
           git config user.email "${user_id}+${user_name}@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
@@ -52,12 +62,12 @@ jobs:
           git commit -m "recompile agentic workflows"
           git push && echo "pushed=true" >> "$GITHUB_OUTPUT" || echo "pushed=false" >> "$GITHUB_OUTPUT"
         env:
-          GH_TOKEN: ${{ secrets.ACTIONS_GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.broker.outputs.token }}
       - if: steps.push.outputs.pushed == 'false'
         id: open-pr
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
-          token: ${{ secrets.ACTIONS_GITHUB_TOKEN }}
+          token: ${{ steps.broker.outputs.token }}
           commit-message: "recompile agentic workflows"
           base: ${{ github.ref_name }}
           branch: "agentic-workflows/auto-recompile-aw-${{ github.ref_name }}"
@@ -71,5 +81,5 @@ jobs:
         shell: bash
         run: gh pr merge --squash --auto ${{ steps.open-pr.outputs.pull-request-number }}
         env:
-          GH_TOKEN: ${{ secrets.ACTIONS_GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.broker.outputs.token }}
         continue-on-error: true

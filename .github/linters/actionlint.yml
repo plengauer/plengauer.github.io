@@ -5,3 +5,7 @@ paths:
     # for this file only.
     ignore:
       - 'SC2129'
+  .github/workflows/onboard.yml:
+    # actionlint v1.7.12 predates the supported GitHub Actions concurrency queue key.
+    ignore:
+      - 'unexpected key "queue" for "concurrency" section'

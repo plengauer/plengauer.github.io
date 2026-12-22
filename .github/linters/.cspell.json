@@ -4,16 +4,23 @@
   "words": [
     "anthropics",
     "artipacked",
+    "automations",
     "autobackport",
     "autotriage",
     "autoversion",
     "creatordate",
+    "codescanning",
+    "dynatracelabs",
+    "elif",
+    "endswith",
     "esac",
+    "mapfile",
     "plengauer",
     "renovatebot",
     "rumdl",
     "sarif",
     "shellcheck",
+    "startswith",
     "toolsets",
     "zizmor"
   ]
